@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" role="img" aria-label="RMS - Manage Your Roommates with Ease">
+  <defs>
+    <!-- Surface & Ambient Shader Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9f9ff" />
+      <stop offset="60%" stop-color="#f0f3ff" />
+      <stop offset="100%" stop-color="#e7eeff" />
+    </linearGradient>
+
+    <radialGradient id="tealGlow" cx="78%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#00a395" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#f9f9ff" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="amberGlow" cx="18%" cy="85%" r="40%">
+      <stop offset="0%" stop-color="#fea619" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#f9f9ff" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Subtle Shader Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#bcc9c6" stroke-width="0.6" stroke-opacity="0.28" />
+    </pattern>
+
+    <!-- Level 1 Shadow -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#111c2d" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Base Surface -->
+  <rect width="1200" height="440" rx="16" fill="url(#bgGrad)" />
+  <rect width="1200" height="440" rx="16" fill="url(#grid)" />
+  <rect width="1200" height="440" rx="16" fill="url(#tealGlow)" />
+  <rect width="1200" height="440" rx="16" fill="url(#amberGlow)" />
+  <rect x="0.5" y="0.5" width="1199" height="439" rx="16" fill="none" stroke="#bcc9c6" stroke-opacity="0.45" />
+
+  <!-- Top Mini Brand Bar -->
+  <g transform="translate(64, 46)">
+    <!-- Home Work Icon -->
+    <rect x="0" y="0" width="32" height="32" rx="8" fill="#00685f" />
+    <path d="M8 17.5L16 10.5L24 17.5V24.5H19V19.5H13V24.5H8V17.5Z" fill="#ffffff" />
+    <text x="44" y="23" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.02em" fill="#00685f">RMS</text>
+  </g>
+
+  <!-- Left Hero Copy -->
+  <g transform="translate(64, 120)">
+    <text x="0" y="0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600" letter-spacing="1.6" fill="#00685f">WELCOME TO RMS</text>
+
+    <text x="0" y="48" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.02em" fill="#111c2d">Manage Your Roommates</text>
+    <text x="0" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="700" letter-spacing="-0.02em" fill="#111c2d">with Ease</text>
+
+    <text x="0" y="140" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#3d4947">Simplify shared living. Track expenses, organize chores, and</text>
+    <text x="0" y="164" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="400" fill="#3d4947">manage debts effortlessly in one unified space.</text>
+
+    <!-- CTA Pills matching HeroSection -->
+    <g transform="translate(0, 198)">
+      <rect x="0" y="0" width="146" height="44" rx="12" fill="#00685f" filter="url(#cardShadow)" />
+      <text x="73" y="27" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#ffffff">Get Started</text>
+
+      <rect x="160" y="0" width="164" height="44" rx="12" fill="#fea619" filter="url(#cardShadow)" />
+      <text x="242" y="27" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#684000">Shared Living</text>
+    </g>
+  </g>
+
+  <!-- Right Abstract Layered UI Illustration (mirrors HeroSection.jsx) -->
+  <g transform="translate(670, 56)">
+    <!-- Outer Frosted Container -->
+    <rect x="0" y="0" width="466" height="328" rx="14" fill="#f0f3ff" fill-opacity="0.72" stroke="#bcc9c6" stroke-opacity="0.45" filter="url(#cardShadow)" />
+
+    <!-- Back Tilted Card (rotate 2 deg) -->
+    <g transform="translate(75, 50) rotate(2.5 165 115)">
+      <rect x="0" y="0" width="330" height="230" rx="12" fill="#ffffff" stroke="#bcc9c6" stroke-opacity="0.4" filter="url(#cardShadow)" />
+      <rect x="20" y="22" width="58" height="16" rx="8" fill="#008378" />
+      <rect x="20" y="56" width="290" height="34" rx="10" fill="#f0f3ff" />
+      <rect x="20" y="100" width="290" height="34" rx="10" fill="#f0f3ff" />
+      <rect x="20" y="144" width="196" height="34" rx="10" fill="#f0f3ff" />
+      <!-- Subtle accent chips inside rows -->
+      <rect x="34" y="68" width="96" height="10" rx="5" fill="#d8e3fb" />
+      <rect x="248" y="68" width="46" height="10" rx="5" fill="#89f5e7" />
+      <rect x="34" y="112" width="124" height="10" rx="5" fill="#d8e3fb" />
+      <rect x="248" y="112" width="46" height="10" rx="5" fill="#ffddb8" />
+      <rect x="34" y="156" width="84" height="10" rx="5" fill="#d8e3fb" />
+    </g>
+
+    <!-- Front Overlapping Tilted Card (rotate -3 deg) -->
+    <g transform="translate(28, 32) rotate(-3 145 78)">
+      <rect x="0" y="0" width="290" height="156" rx="12" fill="#ffffff" stroke="#bcc9c6" stroke-opacity="0.45" filter="url(#cardShadow)" />
+      <!-- Avatar + pill header -->
+      <circle cx="38" cy="38" r="18" fill="#fea619" />
+      <rect x="68" y="28" width="86" height="10" rx="5" fill="#111c2d" fill-opacity="0.16" />
+      <rect x="204" y="28" width="64" height="18" rx="9" fill="#f0f3ff" />
+      <!-- Progress bar -->
+      <rect x="20" y="78" width="250" height="10" rx="5" fill="#dee8ff" />
+      <rect x="20" y="78" width="186" height="10" rx="5" fill="#00685f" />
+      <!-- Bottom stat bars -->
+      <rect x="20" y="108" width="110" height="24" rx="8" fill="#e6f7f5" />
+      <rect x="142" y="108" width="128" height="24" rx="8" fill="#f0f3ff" />
+    </g>
+  </g>
+</svg>
