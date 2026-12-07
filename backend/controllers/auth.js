@@ -297,6 +297,44 @@ const getProfile = async (req, res) => {
   });
 };
 
+const changePassword = async (req, res) => {
+  const { currentPassword, newPassword } = req.body;
+
+  if (
+    typeof currentPassword !== "string" ||
+    !currentPassword ||
+    typeof newPassword !== "string" ||
+    !newPassword
+  ) {
+    throw new BadRequestError(
+      "please provide currentPassword and newPassword",
+    );
+  }
+
+  const user = await User.findById(req.user.userId);
+  if (!user) {
+    throw new NotFoundError("user not found");
+  }
+
+  if (!(await bcrypt.compare(currentPassword, user.password))) {
+    throw new BadRequestError("current password is incorrect");
+  }
+
+  if (await bcrypt.compare(newPassword, user.password)) {
+    throw new BadRequestError("new password cannot be same as old password");
+  }
+
+  user.password = newPassword;
+  await user.save();
+  await revokeUserSessions(user._id);
+  clearRefreshToken(res);
+
+  res.status(StatusCodes.OK).json({
+    success: true,
+    msg: "password changed successfully",
+  });
+};
+
 module.exports = {
   sendCode,
   register,
@@ -306,4 +344,5 @@ module.exports = {
   getProfile,
   forgotPassword,
   resetPassword,
+  changePassword,
 };

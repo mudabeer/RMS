@@ -41,7 +41,7 @@
 
 ### 1.3 Session invalidation
 - [x] Delete all refresh tokens on password reset (`auth.js`).
-- [ ] Delete all refresh tokens on password change (if added later).
+- [x] Delete all refresh tokens on password change (if added later).
 
 ### 1.4 OTP hardening
 - [x] Replace `Math.random()` with `crypto.randomInt` in `generateOTP.js`.

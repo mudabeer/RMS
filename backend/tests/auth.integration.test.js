@@ -191,5 +191,74 @@ describe('Phase 1 — Auth & Session Hardening Integration Tests', () => {
       .set('Cookie', [cookie]);
     expect(refreshRes.status).toBe(401);
   });
+
+  it('invalidates all refresh tokens on password change', async () => {
+    const user = await User.create({
+      name: 'Change Pass User',
+      email: 'changepass@example.com',
+      password: 'OldPassword123!',
+    });
+
+    const loginRes1 = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'changepass@example.com', password: 'OldPassword123!' });
+    const loginRes2 = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'changepass@example.com', password: 'OldPassword123!' });
+
+    const accessToken = loginRes1.body.accessToken;
+    const cookie1 = extractRefreshCookie(loginRes1);
+    const cookie2 = extractRefreshCookie(loginRes2);
+    expect(await RefreshToken.countDocuments({ user: user._id })).toBe(2);
+
+    const changeRes = await request(app)
+      .post('/api/v1/auth/change-password')
+      .set('Authorization', `Bearer ${accessToken}`)
+      .send({
+        currentPassword: 'OldPassword123!',
+        newPassword: 'NewPassword123!',
+      });
+
+    expect(changeRes.status).toBe(200);
+    expect(await RefreshToken.countDocuments({ user: user._id })).toBe(0);
+
+    const refreshRes1 = await request(app)
+      .post('/api/v1/auth/refresh')
+      .set('Cookie', [cookie1]);
+    expect(refreshRes1.status).toBe(401);
+
+    const refreshRes2 = await request(app)
+      .post('/api/v1/auth/refresh')
+      .set('Cookie', [cookie2]);
+    expect(refreshRes2.status).toBe(401);
+
+    const newLoginRes = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'changepass@example.com', password: 'NewPassword123!' });
+    expect(newLoginRes.status).toBe(200);
+  });
+
+  it('rejects password change when currentPassword is incorrect', async () => {
+    const user = await User.create({
+      name: 'Wrong Pass User',
+      email: 'wrongpass@example.com',
+      password: 'OldPassword123!',
+    });
+
+    const loginRes = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'wrongpass@example.com', password: 'OldPassword123!' });
+
+    const changeRes = await request(app)
+      .post('/api/v1/auth/change-password')
+      .set('Authorization', `Bearer ${loginRes.body.accessToken}`)
+      .send({
+        currentPassword: 'WrongPassword!',
+        newPassword: 'NewPassword123!',
+      });
+
+    expect(changeRes.status).toBe(400);
+    expect(await RefreshToken.countDocuments({ user: user._id })).toBe(1);
+  });
 });
 

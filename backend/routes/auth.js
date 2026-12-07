@@ -12,7 +12,8 @@ const {
     logout,
     getProfile,
     resetPassword,
-    forgotPassword
+    forgotPassword,
+    changePassword
 } = require('../controllers/auth')
 
 router.route('/send-code').post(sendCodeLimiter, sendCode)
@@ -23,5 +24,6 @@ router.route('/profile').get(auth,getProfile)
 router.route('/refresh').post(refresh)
 router.route('/forgot-password').post(forgotPassword)
 router.route('/reset-password/:token').post(resetPassword)
+router.route('/change-password').post(auth, changePassword)
 
 module.exports = router
