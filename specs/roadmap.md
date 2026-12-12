@@ -122,28 +122,28 @@
 **Goal:** Users can manage rooms and expenses from the browser — feature parity with the backend.
 
 ### 4.1 Room management UI
-- [ ] Room creation dialog/page.
-- [ ] Room list page (search, sort, pagination).
-- [ ] Room detail page — members list, expenses tab.
-- [ ] Room settings modal — rename (creator), delete (creator).
+- [x] Room creation dialog/page.
+- [x] Room list page (search, sort, pagination).
+- [x] Room detail page — members list, expenses tab.
+- [x] Room settings modal — rename (creator), delete (creator).
 
 ### 4.2 Room joining UI
-- [ ] "Join Room" flow — enter room code → receive VCO from creator → enter VCO.
+- [x] "Join Room" flow — enter room code → receive VCO from creator → enter VCO.
 
 ### 4.3 Member management UI
-- [ ] Role change dropdown (`admin` / `member`) for creators.
-- [ ] "Remove Member" action for room admins/creators.
+- [x] Role change dropdown (`admin` / `member`) for creators.
+- [x] "Remove Member" action for room admins/creators.
 
 ### 4.4 Expense management UI
-- [ ] "Add Expense" form — title, amount, category, split type.
-- [ ] Roommate multi-select checkboxes for `custom` split type.
-- [ ] Expense list with search, category/payer/amount filters.
-- [ ] Single expense detail view.
+- [x] "Add Expense" form — title, amount, category, split type.
+- [x] Roommate multi-select checkboxes for `custom` split type.
+- [x] Expense list with search, category/payer/amount filters.
+- [x] Single expense detail view.
 
 ### 4.5 Debt & settlement UI
-- [ ] "Settle Up" modal — enter payment amount, see outstanding dues.
-- [ ] `Paid` / `Partial` / `Pending` status tags on each member's row.
-- [ ] Per-member debt summary on the room overview.
+- [x] "Settle Up" modal — enter payment amount, see outstanding dues.
+- [x] `Paid` / `Partial` / `Pending` status tags on each member's row.
+- [x] Per-member debt summary on the room overview.
 
 ---
 
