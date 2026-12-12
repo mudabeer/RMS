@@ -12,6 +12,7 @@ RMS is a full-stack web application designed for shared living arrangements to m
 - **Backend:** Node.js, Express 5, MongoDB / Mongoose, JWT (Access + Refresh tokens), Gmail API via OAuth2, Bcryptjs, Nano-id.
 - **Frontend:** React 19, Vite, Tailwind CSS 4, React Router v7, Axios.
 - **Design System:** Material Design 3 / Stitch aesthetic with token-based color variables.
+- **Containerization:** Docker & Docker Compose (`compose.yaml`, `backend/Dockerfile`, `frontend/Dockerfile` using `node:24-alpine`).
 
 ---
 
@@ -29,7 +30,9 @@ RMS/
 │   ├── models/              # Mongoose schemas (User, Room, Transaction, RefreshToken, Otp, Vco, Chore)
 │   ├── routes/              # Express API route declarations
 │   ├── services/            # Background & external services (Email)
-│   └── utils/               # Helper utilities (cookies, OTP generator)
+│   ├── utils/               # Helper utilities (cookies, OTP generator)
+│   ├── Dockerfile           # Backend container image (node:24-alpine, port 3000)
+│   └── .dockerignore        # Docker build exclusions for backend
 ├── docs/                    # Technical specifications & feature breakdown
 │   ├── BACKEND.md           # Backend documentation & endpoint schemas
 │   ├── FEATURES.md          # Comprehensive feature inventory & completion status
@@ -40,6 +43,8 @@ RMS/
 │   ├── tech-stack.md        # Current stack inventory and direction
 │   └── roadmap.md           # Phased implementation order derived from improvements.md
 ├── frontend/
+│   ├── Dockerfile           # Frontend container image (node:24-alpine, port 5173)
+│   ├── .dockerignore        # Docker build exclusions for frontend
 │   ├── index.html           # Single page application entry HTML
 │   ├── vite.config.js       # Vite configuration
 │   └── src/
@@ -49,6 +54,7 @@ RMS/
 │       ├── hooks/           # Custom React hooks
 │       ├── pages/           # Routed page components
 │       └── routes/          # Protected and Guest route guards
+├── compose.yaml             # Docker Compose service definitions (backend + frontend)
 ├── improvements.md          # Comprehensive full-stack engineering review & remediation roadmap
 └── README.md                # General project overview & setup instructions
 ```

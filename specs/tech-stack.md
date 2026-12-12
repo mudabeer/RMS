@@ -64,7 +64,8 @@ These are **not committed**, but are natural next steps as the product matures:
 
 | Concern | Current state | Target |
 |---|---|---|
-| Hosting | None (local dev only) | TBD |
+| Containerization | Docker & Docker Compose (`compose.yaml`, `backend/Dockerfile`, `frontend/Dockerfile` on `node:24-alpine`) | Production multi-stage / Nginx images |
+| Hosting | Local dev / Docker Compose | TBD |
 | CI/CD | None | GitHub Actions (`lint` → `test` → `build`) |
 | Monitoring | None | TBD |
 | Env management | Manual `.env` files, no `.env.example` committed | Add `.env.example` for backend and frontend |

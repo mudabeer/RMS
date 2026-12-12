@@ -20,6 +20,7 @@
   <img src="https://img.shields.io/badge/React-19-008378?style=for-the-badge&logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-00685f?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4" />
   <img src="https://img.shields.io/badge/MongoDB-Mongoose_9-fea619?style=for-the-badge&logo=mongodb&logoColor=111c2d" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Docker-Compose-2496ed?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose" />
 </p>
 
 </div>
@@ -76,6 +77,7 @@ If you've ever had to manually track *"who paid for groceries"* and *"who still 
 | **Backend** | Node.js (`>=22`), [Express 5](https://expressjs.com/), [MongoDB](https://www.mongodb.com/) & [Mongoose 9](https://mongoosejs.com/), [jsonwebtoken](https://www.npmjs.com/package/jsonwebtoken), [bcryptjs](https://www.npmjs.com/package/bcryptjs), [googleapis](https://www.npmjs.com/package/googleapis) (Gmail API), Helmet & Express Rate Limit |
 | **Frontend** | [React 19](https://react.dev/), [Vite](https://vitejs.dev/), [Tailwind CSS 4](https://tailwindcss.com/) (Material Design 3 token palette), [React Router v7](https://reactrouter.com/), [Axios](https://axios-http.com/) |
 | **Testing & Quality** | [Vitest](https://vitest.dev/), [Supertest](https://github.com/ladjs/supertest), `mongodb-memory-server`, [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/), [ESLint](https://eslint.org/) |
+| **Containerization** | [Docker](https://www.docker.com/) (`node:24-alpine`) & [Docker Compose](https://docs.docker.com/compose/) (`compose.yaml`) |
 
 ---
 
@@ -88,7 +90,28 @@ git clone https://github.com/mudabeer/RMS.git
 cd RMS
 ```
 
-### 2. Backend setup
+### Option A: Run with Docker Compose
+
+Ensure `backend/.env` exists (copy from `backend/.env.example` and fill in your values — note that `MONGO_URI` must be reachable from inside the container, e.g., MongoDB Atlas or `host.docker.internal`):
+
+```bash
+cp backend/.env.example backend/.env
+docker compose up --build
+```
+
+This builds and starts both services using `node:24-alpine`:
+- **Backend API:** `http://localhost:3000`
+- **Frontend (Vite):** `http://localhost:5173`
+
+Stop the containers with:
+
+```bash
+docker compose down
+```
+
+### Option B: Manual Local Setup
+
+#### 1. Backend setup
 
 ```bash
 cd backend
@@ -126,7 +149,7 @@ Start the backend development server:
 npm run dev
 ```
 
-### 3. Frontend setup
+#### 2. Frontend setup
 
 In a separate terminal:
 
@@ -138,7 +161,7 @@ npm run dev
 
 This starts the Vite dev server at `http://localhost:5173`, matching `FRONTEND_URL` / `CLIENT_URL` in `backend/.env`.
 
-### 4. Tests & Linting
+### Tests & Linting
 
 ```bash
 # Backend tests & lint
@@ -154,10 +177,11 @@ cd frontend && npm test && npm run lint
 
 ```text
 RMS/
-├── backend/          # Express 5 + Mongoose API, auth, rooms, transactions, chores
-├── frontend/         # React 19 + Vite + Tailwind CSS 4 SPA
+├── backend/          # Express 5 + Mongoose API, auth, rooms, transactions, chores (+ Dockerfile)
+├── frontend/         # React 19 + Vite + Tailwind CSS 4 SPA (+ Dockerfile)
 ├── docs/             # Developer documentation & README visual assets
 ├── specs/            # Project mission, tech stack, and roadmap
+├── compose.yaml      # Docker Compose setup for backend & frontend services
 ├── AGENTS.md         # AI & contributor project guide
 ├── CONTRIBUTING.md   # Contribution guidelines
 └── README.md
